@@ -1,10 +1,8 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Mystic SMP</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,11 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 
     <style>
-
-        /* ==============================
-           RESET
-        ============================== */
-
         * {
             margin: 0;
             padding: 0;
@@ -39,11 +32,6 @@
             text-decoration: none;
         }
 
-
-        /* ==============================
-           BACKGROUND
-        ============================== */
-
         .background {
             position: fixed;
             inset: 0;
@@ -52,9 +40,6 @@
             z-index: -5;
             background: #050505;
         }
-
-
-        /* EXACTLY 3 PURPLE GLOWING CIRCLES */
 
         .glow {
             position: absolute;
@@ -101,11 +86,6 @@
                 opacity: .23;
             }
         }
-
-
-        /* ==============================
-           PURPLE SQUARES
-        ============================== */
 
         .square {
             position: absolute;
@@ -163,7 +143,6 @@
         }
 
         @keyframes squareAnimation {
-
             0% {
                 opacity: 0;
                 transform: scale(0) rotate(0deg);
@@ -188,112 +167,50 @@
                 opacity: 0;
                 transform: scale(0) rotate(180deg);
             }
-
         }
 
-
-        /* ==============================
-           SHOOTING STARS
-        ============================== */
-
-        .shooting-star {
+        .star-field {
             position: absolute;
-            width: 140px;
-            height: 1px;
-
-            background: linear-gradient(
-                90deg,
-                transparent,
-                #a855ff,
-                white
-            );
-
-            transform: rotate(-35deg);
-            opacity: 0;
-
-            box-shadow: 0 0 12px #a855ff;
-
-            animation: shooting 6s linear infinite;
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
 
-        .shooting-star::after {
-            content: "";
+        .star {
             position: absolute;
-
-            right: 0;
-            top: -3px;
-
-            width: 7px;
-            height: 7px;
-
             border-radius: 50%;
-            background: white;
-
-            box-shadow:
-                0 0 8px white,
-                0 0 20px #a855ff;
+            background: #fff;
+            box-shadow: 0 0 2px rgba(255,255,255,.8);
+            animation: starTwinkle 3s ease-in-out infinite alternate;
         }
 
-        .star-one {
-            left: 12%;
-            top: 17%;
-            animation-delay: 1s;
-        }
-
-        .star-two {
-            left: 63%;
-            top: 13%;
-            animation-delay: 4s;
-        }
-
-        .star-three {
-            left: 78%;
-            top: 44%;
-            animation-delay: 8s;
-        }
-
-        @keyframes shooting {
-
+        @keyframes starTwinkle {
             0% {
-                opacity: 0;
-                transform: translate(0, 0) rotate(-35deg);
+                opacity: .2;
+                transform: scale(.75);
             }
 
-            8% {
-                opacity: 1;
-            }
-
-            32% {
-                opacity: 0;
-                transform: translate(420px, 280px) rotate(-35deg);
+            50% {
+                opacity: .8;
+                transform: scale(1);
             }
 
             100% {
-                opacity: 0;
+                opacity: .3;
+                transform: scale(.8);
             }
-
         }
-
-
-        /* ==============================
-           NAVBAR
-        ============================== */
 
         nav {
             width: 100%;
             height: 76px;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             padding: 0 7%;
-
             border-bottom: 1px solid rgba(255,255,255,.06);
-
             background: rgba(5,5,5,.55);
             backdrop-filter: blur(15px);
-
             position: relative;
             z-index: 5;
         }
@@ -301,11 +218,8 @@
         .logo {
             font-family: "Press Start 2P", monospace;
             font-size: 14px;
-
             color: #a855ff;
-
-            text-shadow:
-                0 0 15px rgba(168,85,255,.6);
+            text-shadow: 0 0 15px rgba(168,85,255,.6);
         }
 
         .nav-links {
@@ -323,53 +237,33 @@
             color: #b86cff;
         }
 
-
-        /* ==============================
-           HERO
-        ============================== */
-
         .hero {
             min-height: 680px;
-
             max-width: 1100px;
             margin: auto;
-
             padding: 130px 25px 110px;
-
             text-align: center;
         }
 
         .small-label {
             display: inline-block;
-
             padding: 8px 13px;
-
             border: 1px solid rgba(168,85,255,.25);
             border-radius: 100px;
-
             background: rgba(168,85,255,.05);
-
             color: #a855ff;
-
             font-size: 11px;
             font-weight: 600;
-
             margin-bottom: 28px;
         }
 
         .hero h1 {
             font-family: "Press Start 2P", monospace;
-
             font-size: clamp(34px, 7vw, 76px);
-
             line-height: 1.3;
-
-            color: white;
-
+            color: #fff;
             letter-spacing: 2px;
-
-            text-shadow:
-                0 0 35px rgba(139,44,255,.3);
+            text-shadow: 0 0 35px rgba(139,44,255,.3);
         }
 
         .hero h1 span {
@@ -378,55 +272,37 @@
 
         .hero-description {
             max-width: 580px;
-
             margin: 28px auto 0;
-
             color: #858585;
-
             font-size: 16px;
-
             line-height: 1.8;
         }
-
-
-        /* ==============================
-           BUTTONS
-        ============================== */
 
         .buttons {
             display: flex;
             justify-content: center;
             gap: 12px;
-
             margin-top: 38px;
         }
 
         .button {
             padding: 13px 21px;
-
             border-radius: 7px;
-
             font-size: 13px;
             font-weight: 600;
-
             border: 1px solid rgba(255,255,255,.12);
-
             background: rgba(255,255,255,.035);
-
             transition: .25s;
         }
 
         .button.primary {
             background: #8b2cff;
             border-color: #8b2cff;
-
-            box-shadow:
-                0 0 25px rgba(139,44,255,.22);
+            box-shadow: 0 0 25px rgba(139,44,255,.22);
         }
 
         .button:hover {
             transform: translateY(-2px);
-
             border-color: rgba(168,85,255,.6);
         }
 
@@ -434,29 +310,17 @@
             background: #9d4aff;
         }
 
-
-        /* ==============================
-           SERVER IP
-        ============================== */
-
         .server-box {
             margin: 25px auto 0;
-
             display: inline-flex;
             align-items: center;
             gap: 10px;
-
             padding: 10px 15px;
-
             border: 1px solid rgba(255,255,255,.07);
             border-radius: 7px;
-
             background: rgba(255,255,255,.025);
-
             color: #777;
-
             font-size: 12px;
-
             cursor: pointer;
         }
 
@@ -468,15 +332,9 @@
             border-color: rgba(168,85,255,.4);
         }
 
-
-        /* ==============================
-           SECTIONS
-        ============================== */
-
         .section {
             max-width: 1100px;
             margin: auto;
-
             padding: 100px 25px;
         }
 
@@ -486,14 +344,10 @@
 
         .section-heading .label {
             color: #a855ff;
-
             font-size: 11px;
             font-weight: 700;
-
             letter-spacing: 2px;
-
             text-transform: uppercase;
-
             margin-bottom: 10px;
         }
 
@@ -504,83 +358,44 @@
 
         .section-heading p {
             color: #777;
-
             max-width: 560px;
-
             margin-top: 12px;
-
             line-height: 1.7;
         }
 
-
-        /* ==============================
-           FEATURE CARDS
-        ============================== */
-
         .cards {
             display: grid;
-
             grid-template-columns: repeat(4, 1fr);
-
             gap: 15px;
         }
 
         .card {
             min-height: 210px;
-
             padding: 25px;
-
             border-radius: 10px;
-
             border: 1px solid rgba(255,255,255,.07);
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,.035),
-                    rgba(255,255,255,.01)
-                );
-
+            background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
             transition: .3s;
-
             position: relative;
             overflow: hidden;
         }
 
         .card::after {
             content: "";
-
             position: absolute;
-
             left: 0;
             right: 0;
             bottom: 0;
-
             height: 1px;
-
-            background: linear-gradient(
-                90deg,
-                transparent,
-                #a855ff,
-                transparent
-            );
-
+            background: linear-gradient(90deg, transparent, #a855ff, transparent);
             opacity: 0;
-
             transition: .3s;
         }
 
         .card:hover {
             transform: translateY(-5px);
-
             border-color: rgba(168,85,255,.25);
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(139,44,255,.08),
-                    rgba(255,255,255,.015)
-                );
+            background: linear-gradient(145deg, rgba(139,44,255,.08), rgba(255,255,255,.015));
         }
 
         .card:hover::after {
@@ -590,19 +405,13 @@
         .icon {
             width: 42px;
             height: 42px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 8px;
-
             background: rgba(139,44,255,.1);
-
             color: #b86cff;
-
             font-size: 20px;
-
             margin-bottom: 24px;
         }
 
@@ -613,34 +422,18 @@
 
         .card p {
             color: #707070;
-
             font-size: 13px;
-
             line-height: 1.7;
         }
-
-
-        /* ==============================
-           SERVER STATUS
-        ============================== */
 
         .status {
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             padding: 28px 30px;
-
             border: 1px solid rgba(168,85,255,.16);
-
             border-radius: 10px;
-
-            background:
-                linear-gradient(
-                    100deg,
-                    rgba(139,44,255,.07),
-                    rgba(255,255,255,.015)
-                );
+            background: linear-gradient(100deg, rgba(139,44,255,.07), rgba(255,255,255,.015));
         }
 
         .status-left {
@@ -652,27 +445,20 @@
         .status-dot {
             width: 10px;
             height: 10px;
-
             border-radius: 50%;
-
             background: #8b2cff;
-
-            box-shadow:
-                0 0 12px #8b2cff;
-
+            box-shadow: 0 0 12px #8b2cff;
             animation: statusPulse 2s infinite;
         }
 
         @keyframes statusPulse {
-
-            0%,100% {
+            0%, 100% {
                 opacity: .5;
             }
 
             50% {
                 opacity: 1;
             }
-
         }
 
         .status-title {
@@ -690,31 +476,15 @@
             font-family: monospace;
         }
 
-
-        /* ==============================
-           SHOWCASE
-        ============================== */
-
         .showcase {
             min-height: 280px;
-
             border-radius: 12px;
-
             border: 1px solid rgba(255,255,255,.07);
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             text-align: center;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(139,44,255,.12),
-                    transparent 55%
-                );
-
+            background: radial-gradient(circle at center, rgba(139,44,255,.12), transparent 55%);
             position: relative;
             overflow: hidden;
         }
@@ -734,55 +504,35 @@
             font-size: 14px;
         }
 
-
-        /* ==============================
-           DISCORD CTA
-        ============================== */
-
         .discord {
             text-align: center;
-
             padding: 100px 25px;
         }
 
         .discord h2 {
             font-size: 34px;
-
             margin-bottom: 15px;
         }
 
         .discord p {
             color: #707070;
-
             max-width: 550px;
-
             margin: auto;
-
             line-height: 1.7;
         }
 
         .discord .button {
             display: inline-block;
-
             margin-top: 28px;
         }
 
-
-        /* ==============================
-           FOOTER
-        ============================== */
-
         footer {
             border-top: 1px solid rgba(255,255,255,.06);
-
             padding: 45px 7%;
-
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             color: #555;
-
             font-size: 12px;
         }
 
@@ -790,13 +540,7 @@
             color: #a855ff;
         }
 
-
-        /* ==============================
-           MOBILE
-        ============================== */
-
         @media (max-width: 800px) {
-
             nav {
                 padding: 0 20px;
             }
@@ -818,12 +562,9 @@
                 gap: 18px;
                 align-items: flex-start;
             }
-
         }
 
-
         @media (max-width: 520px) {
-
             .hero h1 {
                 font-size: 30px;
             }
@@ -850,383 +591,213 @@
                 gap: 15px;
                 text-align: center;
             }
-
         }
-
     </style>
 </head>
 
-
 <body>
+    <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
 
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
+        <div class="square"></div>
 
-<!-- ==============================
-     BACKGROUND
-============================== -->
-
-<div class="background">
-
-    <!-- ONLY THREE PURPLE CIRCLES -->
-    <div class="glow glow-one"></div>
-    <div class="glow glow-two"></div>
-    <div class="glow glow-three"></div>
-
-    <!-- FADING SQUARES -->
-    <div class="square"></div>
-    <div class="square"></div>
-    <div class="square"></div>
-    <div class="square"></div>
-    <div class="square"></div>
-    <div class="square"></div>
-
-    <!-- SHOOTING STARS -->
-    <div class="shooting-star star-one"></div>
-    <div class="shooting-star star-two"></div>
-    <div class="shooting-star star-three"></div>
-
-</div>
-
-
-<!-- ==============================
-     NAVIGATION
-============================== -->
-
-<nav>
-
-    <a href="#" class="logo">
-        MYSTIC SMP
-    </a>
-
-    <div class="nav-links">
-
-        <a href="#features">Features</a>
-        <a href="#status">Server</a>
-        <a href="#showcase">Showcase</a>
-        <a href="#discord">Discord</a>
-
+        <div class="star-field" id="starField"></div>
     </div>
 
-</nav>
+    <nav>
+        <a href="#" class="logo">MYSTIC SMP</a>
 
-
-<!-- ==============================
-     HERO
-============================== -->
-
-<section class="hero">
-
-    <div class="small-label">
-        ✦ MINECRAFT SURVIVAL SERVER
-    </div>
-
-    <h1>
-        MYSTIC <span>SMP</span>
-    </h1>
-
-    <p class="hero-description">
-        A Minecraft survival experience built for adventure,
-        community, and unforgettable moments.
-        Start your journey today.
-    </p>
-
-    <div class="buttons">
-
-        <a href="#" class="button primary" onclick="copyIP()">
-            Play Now →
-        </a>
-
-        <!-- CHANGE THIS DISCORD LINK -->
-        <a
-            href="https://discord.gg/YOURINVITE"
-            target="_blank"
-            class="button"
-        >
-            Join Discord
-        </a>
-
-    </div>
-
-    <!-- CHANGE SERVER IP HERE -->
-    <div class="server-box" onclick="copyIP()">
-
-        <span>Server IP</span>
-
-        <strong id="serverIP">
-            play.mysticsmp.net
-        </strong>
-
-        <span>⧉</span>
-
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     FEATURES
-============================== -->
-
-<section class="section" id="features">
-
-    <div class="section-heading">
-
-        <div class="label">
-            THE EXPERIENCE
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#status">Server</a>
+            <a href="#showcase">Showcase</a>
+            <a href="#discord">Discord</a>
         </div>
+    </nav>
 
-        <h2>
-            Everything you need.
-        </h2>
+    <section class="hero">
+        <div class="small-label">✦ MINECRAFT SURVIVAL SERVER</div>
 
-        <p>
-            Mystic SMP brings together classic Minecraft survival
-            with a community-focused experience.
+        <h1>
+            MYSTIC <span>SMP</span>
+        </h1>
+
+        <p class="hero-description">
+            A Minecraft survival experience built for adventure,
+            community, and unforgettable moments.
+            Start your journey today.
         </p>
 
-    </div>
+        <div class="buttons">
+            <a href="#" class="button primary" onclick="copyIP()">Play Now →</a>
+            <a href="https://discord.gg/WyUJSJ69Yn" target="_blank" rel="noopener noreferrer" class="button">
+                Join Discord
+            </a>
+        </div>
 
+        <div class="server-box" onclick="copyIP()">
+            <span>Server IP</span>
+            <strong id="serverIP">mysticcsmp.falix.gg</strong>
+            <span>⧉</span>
+        </div>
+    </section>
 
-    <div class="cards">
+    <section class="section" id="features">
+        <div class="section-heading">
+            <div class="label">THE EXPERIENCE</div>
+            <h2>Everything you need.</h2>
+            <p>
+                Mystic SMP brings together classic Minecraft survival
+                with a community-focused experience.
+            </p>
+        </div>
 
-        <div class="card">
-
-            <div class="icon">
-                ⚔
+        <div class="cards">
+            <div class="card">
+                <div class="icon">⚔</div>
+                <h3>Survival</h3>
+                <p>
+                    Explore a dangerous world, gather resources,
+                    build your base and survive.
+                </p>
             </div>
 
-            <h3>
-                Survival
-            </h3>
-
-            <p>
-                Explore a dangerous world, gather resources,
-                build your base and survive.
-            </p>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="icon">
-                ◈
+            <div class="card">
+                <div class="icon">◈</div>
+                <h3>Economy</h3>
+                <p>
+                    Trade with other players, create shops
+                    and build your own fortune.
+                </p>
             </div>
 
-            <h3>
-                Economy
-            </h3>
-
-            <p>
-                Trade with other players, create shops
-                and build your own fortune.
-            </p>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="icon">
-                ✦
+            <div class="card">
+                <div class="icon">✦</div>
+                <h3>Events</h3>
+                <p>
+                    Take part in community events, challenges
+                    and special server activities.
+                </p>
             </div>
 
-            <h3>
-                Events
-            </h3>
-
-            <p>
-                Take part in community events, challenges
-                and special server activities.
-            </p>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="icon">
-                ♟
+            <div class="card">
+                <div class="icon">♟</div>
+                <h3>Community</h3>
+                <p>
+                    Meet new people, make friends and become
+                    part of the Mystic SMP community.
+                </p>
             </div>
+        </div>
+    </section>
 
-            <h3>
-                Community
-            </h3>
-
+    <section class="section" id="status">
+        <div class="section-heading">
+            <div class="label">SERVER STATUS</div>
+            <h2>Ready to play?</h2>
             <p>
-                Meet new people, make friends and become
-                part of the Mystic SMP community.
+                Join Mystic SMP and start your adventure.
             </p>
-
         </div>
 
-    </div>
+        <div class="status">
+            <div class="status-left">
+                <div class="status-dot"></div>
 
-</section>
-
-
-<!-- ==============================
-     SERVER STATUS
-============================== -->
-
-<section class="section" id="status">
-
-    <div class="section-heading">
-
-        <div class="label">
-            SERVER
-        </div>
-
-        <h2>
-            Ready to play?
-        </h2>
-
-    </div>
-
-
-    <div class="status">
-
-        <div class="status-left">
-
-            <div class="status-dot"></div>
-
-            <div>
-
-                <div class="status-title">
-                    Mystic SMP
+                <div>
+                    <div class="status-title">Mystic SMP</div>
+                    <div class="status-subtitle">Server online</div>
                 </div>
-
-                <div class="status-subtitle">
-                    Minecraft Survival
-                </div>
-
             </div>
 
+            <div class="status-ip">mysticcsmp.falix.gg</div>
+        </div>
+    </section>
+
+    <section class="section" id="showcase">
+        <div class="section-heading">
+            <div class="label">SHOWCASE</div>
+            <h2>Your world. Your story.</h2>
+            <p>
+                Build something amazing and make your mark
+                on the Mystic SMP world.
+            </p>
         </div>
 
-
-        <div class="status-ip">
-            play.mysticsmp.net
+        <div class="showcase">
+            <div class="showcase-content">
+                <h2>Mystic SMP</h2>
+                <p>Adventure awaits.</p>
+            </div>
         </div>
+    </section>
 
-    </div>
-
-</section>
-
-
-<!-- ==============================
-     SHOWCASE
-============================== -->
-
-<section class="section" id="showcase">
-
-    <div class="section-heading">
-
-        <div class="label">
-            SHOWCASE
-        </div>
-
-        <h2>
-            See Mystic SMP in action.
-        </h2>
+    <section class="discord" id="discord">
+        <h2>Join the community.</h2>
 
         <p>
-            Explore the world, meet the community and see
-            what awaits you.
+            Connect with other players, stay up to date
+            with server news and be part of Mystic SMP.
         </p>
 
-    </div>
+        <a href="https://discord.gg/WyUJSJ69Yn" target="_blank" rel="noopener noreferrer" class="button primary">
+            Join Discord →
+        </a>
+    </section>
 
-
-    <div class="showcase">
-
-        <div class="showcase-content">
-
-            <h2>
-                Mystic SMP
-            </h2>
-
-            <p>
-                Your next Minecraft adventure starts here.
-            </p>
-
+    <footer>
+        <div>
+            © 2026 <strong>Mystic SMP</strong> — All rights reserved.
         </div>
 
-    </div>
+        <div>Made for Minecraft.</div>
+    </footer>
 
-</section>
+    <script>
+        const starField = document.getElementById("starField");
+        const starCount = 220;
 
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement("div");
+            const size = Math.random() * 1.2 + 0.8;
 
-<!-- ==============================
-     DISCORD
-============================== -->
+            star.className = "star";
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.width = `${size.toFixed(2)}px`;
+            star.style.height = `${size.toFixed(2)}px`;
+            star.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+            star.style.animationDuration = `${(Math.random() * 3 + 2).toFixed(2)}s`;
+            star.style.animationDelay = `${(Math.random() * 5).toFixed(2)}s`;
 
-<section class="discord" id="discord">
+            starField.appendChild(star);
+        }
 
-    <h2>
-        Join the community.
-    </h2>
+        function copyIP() {
+            const ip = document.getElementById("serverIP").textContent.trim();
 
-    <p>
-        Get updates, meet other players, participate in events
-        and stay up to date with everything happening on Mystic SMP.
-    </p>
+            navigator.clipboard.writeText(ip).then(() => {
+                alert(`Server IP copied: ${ip}`);
+            }).catch(() => {
+                const input = document.createElement("textarea");
 
-    <!-- CHANGE THIS DISCORD LINK -->
-    <a
-        href="https://discord.gg/YOURINVITE"
-        target="_blank"
-        class="button primary"
-    >
-        Join Discord →
-    </a>
+                input.value = ip;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand("copy");
+                input.remove();
 
-</section>
-
-
-<!-- ==============================
-     FOOTER
-============================== -->
-
-<footer>
-
-    <div>
-        © 2026 <strong>Mystic SMP</strong>
-    </div>
-
-    <div>
-        Not affiliated with Mojang or Microsoft.
-    </div>
-
-</footer>
-
-
-<script>
-
-    /* =========================================
-       CHANGE YOUR SERVER IP HERE
-    ========================================= */
-
-    const SERVER_IP = "mysticcsmp.falix.gg";
-
-
-    function copyIP() {
-
-        navigator.clipboard.writeText(SERVER_IP);
-
-        const ip = document.getElementById("serverIP");
-
-        const oldText = ip.innerText;
-
-        ip.innerText = "Copied!";
-
-        setTimeout(() => {
-            ip.innerText = oldText;
-        }, 1500);
-
-    }
-
-</script>
-
+                alert(`Server IP copied: ${ip}`);
+            });
+        }
+    </script>
 </body>
 </html>
 ```
